@@ -1,0 +1,10 @@
+# chặn số liệu khách lọt lên kho công khai
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.json
+!nguon/khung-mau.xlsx
+!thu/so-phu-gia.xlsx
+__pycache__/

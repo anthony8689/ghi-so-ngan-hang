@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'">
+<title>Ghi sổ ngân hàng</title><style>/*CSS*/</style></head><body>
+<header class="ab-dau"><h1>Ghi sổ ngân hàng</h1><div class="ab-ben" id="ben">
+<label class="sr" for="chonKy">Hộ và kỳ sổ phụ</label><select class="input" id="chonKy" hidden></select>
+<button class="btn btn-secondary" id="nutNguoi" hidden>Sổ người quen</button>
+<button class="btn btn-secondary" id="nutThem" hidden>Thêm tệp</button>
+<button class="btn btn-text" id="nutLuu" hidden>Sao lưu</button>
+<button class="btn btn-text" id="nutMo">Mở bản sao lưu</button></div></header>
+<main class="ab-than"><div id="tin" role="status"></div>
+<section class="ab-tha" id="manKhoa" hidden><div><h2>App đang mở ở cửa sổ khác</h2><p class="ab-mo">Làm tiếp ở cửa sổ đó, hoặc chuyển sang cửa sổ này. Phần đã làm vẫn còn nguyên.</p></div><div><button class="btn btn-primary" id="nutGiu">Làm ở cửa sổ này</button></div></section>
+<section class="ab-tha" id="manTha">
+<div><h2>Thả sổ ngân hàng vào đây</h2><p class="ab-mo">App làm ra tệp Excel theo mẫu Siêu Nhân, mỗi tháng một tệp. Hộ nào cũng dùng được, tháng nào cũng được.</p></div>
+<div class="ab-vung"><p id="tienDo">Kéo tệp từ thư mục thả vào khung này, nhiều tệp một lúc cũng được</p><button class="btn btn-primary" id="nutChon">Chọn tệp</button><p class="ab-mo">PDF sổ phụ hoặc Excel sao kê tải từ VietinBank</p></div>
+<div><p class="ab-mo">Có tệp Mau_ThuChi_HangLoat của hộ đã điền tay thì thả cùng, app lấy đúng tên khách và cách ghi trong đó. Có tệp danh mục đối tượng của hộ thì thả cùng luôn, app lấy tên đủ dấu, mã số thuế và vai từng người theo đó. Không có cũng không sao.</p><div class="ab-co" id="coMau"></div></div>
+</section>
+<section class="ab-soat" id="manSoat" hidden>
+<div class="ab-tom"><div><h2 id="tenHo"></h2><p class="ab-mo num" id="tomTat"></p></div><span id="khop"></span><div class="ab-nut"><button class="btn btn-primary" id="nutXuat">Xuất Excel</button></div></div>
+<div class="ab-tin ab-loi" id="hopLech" hidden></div><div class="ab-tin ab-canh" id="hopLe" role="status" hidden></div><div class="ab-tin ab-canh" id="hopNguoi" role="status" hidden></div>
+<div class="ab-hai-cot">
+<div class="card ab-bang">
+<div class="ab-loc"><button class="btn btn-secondary" id="locXem"></button><button class="btn btn-secondary" id="locHet"></button><label class="sr" for="tim">Tìm</label><input class="input" id="tim" placeholder="Tìm tên, nội dung, số tiền" autocomplete="off"></div>
+<div class="ab-cuon"><table class="table table-day"><thead><tr><th class="ab-c1">Ngày</th><th class="ab-c2">Đối tượng</th><th class="r ab-c3">Tiền ra</th><th class="r ab-c3">Tiền vào</th><th class="ab-c5">Nghiệp vụ</th><th>Diễn giải</th><th class="ab-c7">Tình trạng</th></tr></thead><tbody id="than"></tbody></table><div class="ab-them" id="them"></div></div>
+</div>
+<form class="card ab-o" id="oSua" autocomplete="off"></form>
+</div></section>
+<section class="ab-soat" id="manNguoi" hidden>
+<div class="ab-tom"><div><h2>Sổ người quen</h2><p class="ab-mo">Chọn vai cho từng người một lần, các tháng sau app tự nhớ. Mỗi hộ một sổ riêng.</p></div><div class="ab-nut"><button class="btn btn-primary" id="nutVe">Xong, về sổ ngân hàng</button></div></div>
+<div class="card ab-bang">
+<div class="ab-loc"><label for="chonHo">Hộ</label><select class="input ab-ho" id="chonHo"></select><button class="btn btn-secondary" id="locChua"></button><button class="btn btn-secondary" id="locNgHet"></button><label class="sr" for="timNg">Tìm người</label><input class="input" id="timNg" placeholder="Tìm tên, vai, ghi chú" autocomplete="off"></div>
+<div class="ab-loc ab-loc2"><button class="btn btn-secondary" id="nutHoi">Chép câu hỏi gửi chủ hộ</button><button class="btn btn-text" id="nutNgXuat">Xuất ra Excel</button><button class="btn btn-text" id="nutNgNhap">Nhập từ Excel</button></div>
+<div class="ab-cuon ab-ngcuon"><table class="table ab-ng"><thead><tr><th class="ab-n1">Tên trên sổ ngân hàng</th><th class="r ab-n2">Tiền vào</th><th class="r ab-n2">Tiền ra</th><th class="ab-n4">Vai</th><th>Tên ghi vào sổ kế toán</th><th class="ab-n6">Mã số thuế</th><th class="ab-n7">Ghi chú</th></tr></thead><tbody id="thanNg"></tbody></table><div class="ab-them" id="themNg"></div></div>
+</div></section></main>
+<p class="ab-chan">Chạy ngay trên máy này, không gửi dữ liệu đi đâu. Bản thử 1.7</p>
+<div class="ab-bao" id="bao" role="status" hidden></div>
+<input type="file" id="tep" multiple accept=".pdf,.xlsx" hidden aria-label="Chọn tệp"><input type="file" id="tepLuu" accept=".json" hidden aria-label="Chọn bản sao lưu">
+<datalist id="dsTen"></datalist><datalist id="dsNv"></datalist><datalist id="dsGop"></datalist>
+<script>/*THU-VIEN*/</script>
+<script>/*LOI*/</script>
+<script>/*GIAO-DIEN*/</script></body></html>

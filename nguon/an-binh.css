@@ -1,0 +1,82 @@
+/* Bộ chuẩn thiết kế AN BÌNH 1.0 — biến + thành phần dùng chung (P-241). Xem DESIGN.md */
+:root{
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Roboto","Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  /* khoảng cách 8px */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  /* chữ */
+  --fs-12:12px;--lh-12:16px;--fs-14:14px;--lh-14:20px;--fs-16:16px;--lh-16:24px;--fs-20:20px;--lh-20:28px;
+  --fs-24:24px;--lh-24:32px;--fs-32:32px;--lh-32:40px;--fs-40:40px;--lh-40:48px;--fs-56:56px;--lh-56:64px;
+  /* màu */
+  --ink:#0F172A;--ink-2:#475569;--ink-3:#5B6B82;
+  --line:#E2E8F0;--line-strong:#CBD5E1;--line-input:#7C8BA1;
+  --bg:#F8FAFC;--bg-2:#F1F5F9;--surface:#FFFFFF;
+  --brand:#1E3A8A;--brand-hover:#1E40AF;--brand-soft:#EFF6FF;
+  --link:#0E7490;--accent:#06B6D4;--accent-2:#22D3EE;
+  --ok:#15803D;--ok-bg:#F0FDF4;--warn:#B45309;--warn-bg:#FFFBEB;--err:#B91C1C;--err-bg:#FEF2F2;--info:#1E3A8A;--info-bg:#EFF6FF;
+  /* hình khối */
+  --r-1:6px;--r-2:10px;--r-3:16px;--r-pill:999px;
+  --shadow-1:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08);
+  --shadow-2:0 8px 24px rgba(15,23,42,.12);
+  --focus:0 0 0 3px rgba(30,58,138,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:var(--fs-16);line-height:var(--lh-16);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:40px;padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid transparent;font:600 var(--fs-14)/var(--lh-14) var(--font);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-input)}
+.btn-secondary:hover{background:var(--bg-2)}
+.btn-text{background:none;color:var(--link);padding:0 var(--s-2)}
+.btn-sm{height:32px;padding:0 var(--s-3)}
+.btn-lg{height:48px;padding:0 var(--s-5);font-size:var(--fs-16);line-height:var(--lh-16)}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.on-dark :focus-visible,.on-dark .btn:focus-visible{outline-color:#fff}
+
+/* Nhãn trạng thái */
+.tag{display:inline-flex;align-items:center;gap:var(--s-2);height:24px;padding:0 var(--s-2);border-radius:var(--r-pill);font:600 var(--fs-12)/var(--lh-12) var(--font);white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:var(--r-pill);background:currentColor}
+.tag-ok{color:var(--ok);background:var(--ok-bg)}
+.tag-warn{color:var(--warn);background:var(--warn-bg)}
+.tag-err{color:var(--err);background:var(--err-bg)}
+.tag-info{color:var(--info);background:var(--info-bg)}
+.tag-mute{color:var(--ink-2);background:var(--bg-2)}
+
+/* Thẻ */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-5)}
+.card-title{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600}
+
+/* Ô nhập */
+.field{display:grid;gap:var(--s-2)}
+.field label{font:600 var(--fs-14)/var(--lh-14) var(--font)}
+.field .hint{font-size:var(--fs-12);line-height:var(--lh-12);color:var(--ink-3)}
+.input{height:40px;width:100%;padding:0 var(--s-3);border:1px solid var(--line-input);border-radius:var(--r-1);background:var(--surface);font:400 var(--fs-16)/var(--lh-16) var(--font);color:var(--ink)}
+.input::placeholder{color:var(--ink-3);opacity:1}
+.input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+.field.has-err .input{border-color:var(--err)}
+.field .err{display:none;font-size:var(--fs-12);line-height:var(--lh-12);color:var(--err);font-weight:600}
+.field.has-err .err{display:block}
+
+/* Bảng */
+.table{width:100%;border-collapse:collapse;font-size:var(--fs-14);line-height:var(--lh-14)}
+.table th{height:40px;padding:0 var(--s-4);text-align:left;font:600 var(--fs-12)/var(--lh-12) var(--font);color:var(--ink-2);background:var(--bg);border-bottom:1px solid var(--line)}
+.table td{height:48px;padding:0 var(--s-4);border-bottom:1px solid var(--line)}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr:hover td{background:var(--bg)}
+.table .r{text-align:right;font-variant-numeric:tabular-nums}
+/* 1.1: bảng nội bộ dày (≥1024, Carbon sm 32 / Polaris 6+20+6); đầu cột cao bằng hàng; không đặt nút 32 trong hàng */
+.table-day th,.table-day td{height:32px;padding:0 var(--s-3)}
+
+@media (max-width:767px){
+  .btn{min-height:44px}
+  .btn-sm{min-height:44px}
+  .input{height:44px}
+}
